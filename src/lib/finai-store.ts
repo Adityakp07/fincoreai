@@ -1,4 +1,4 @@
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useRef, useSyncExternalStore } from "react";
 
 export type Category =
   | "Food"
@@ -146,7 +146,37 @@ function getServerSnapshot() {
 
 export function useStore<T>(selector: (s: State) => T): T {
   if (typeof window !== "undefined") hydrate();
-  return useSyncExternalStore(subscribe, () => selector(state), () => selector(initialState));
+  const lastState = useRef<State | null>(null);
+  const lastResult = useRef<T>(undefined as unknown as T);
+  const getCached = (s: State) => {
+    if (lastState.current === s) return lastResult.current;
+    const next = selector(s);
+    const prev = lastResult.current;
+    if (
+      prev !== undefined &&
+      typeof next === "object" &&
+      next !== null &&
+      typeof prev === "object" &&
+      prev !== null
+    ) {
+      const a = next as Record<string, unknown>;
+      const b = prev as Record<string, unknown>;
+      const ak = Object.keys(a);
+      const bk = Object.keys(b);
+      if (ak.length === bk.length && ak.every((k) => Object.is(a[k], b[k]))) {
+        lastState.current = s;
+        return prev;
+      }
+      if (Array.isArray(next) && Array.isArray(prev) && next.length === prev.length && next.every((v, i) => Object.is(v, (prev as unknown[])[i]))) {
+        lastState.current = s;
+        return prev;
+      }
+    }
+    lastState.current = s;
+    lastResult.current = next;
+    return next;
+  };
+  return useSyncExternalStore(subscribe, () => getCached(state), () => getCached(initialState));
 }
 
 export const actions = {
