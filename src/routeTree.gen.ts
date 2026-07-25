@@ -15,6 +15,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppStocksRouteImport } from './routes/app.stocks'
 import { Route as AppSipRouteImport } from './routes/app.sip'
 import { Route as AppReportsRouteImport } from './routes/app.reports'
+import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppIncomeRouteImport } from './routes/app.income'
 import { Route as AppExpensesRouteImport } from './routes/app.expenses'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
@@ -49,6 +50,11 @@ const AppSipRoute = AppSipRouteImport.update({
 const AppReportsRoute = AppReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AppRoute,
 } as any)
 const AppIncomeRoute = AppIncomeRouteImport.update({
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
+  '/app/profile': typeof AppProfileRoute
   '/app/reports': typeof AppReportsRoute
   '/app/sip': typeof AppSipRoute
   '/app/stocks': typeof AppStocksRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
+  '/app/profile': typeof AppProfileRoute
   '/app/reports': typeof AppReportsRoute
   '/app/sip': typeof AppSipRoute
   '/app/stocks': typeof AppStocksRoute
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
+  '/app/profile': typeof AppProfileRoute
   '/app/reports': typeof AppReportsRoute
   '/app/sip': typeof AppSipRoute
   '/app/stocks': typeof AppStocksRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
+    | '/app/profile'
     | '/app/reports'
     | '/app/sip'
     | '/app/stocks'
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
+    | '/app/profile'
     | '/app/reports'
     | '/app/sip'
     | '/app/stocks'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
+    | '/app/profile'
     | '/app/reports'
     | '/app/sip'
     | '/app/stocks'
@@ -209,6 +221,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppReportsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/profile': {
+      id: '/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/income': {
       id: '/app/income'
       path: '/income'
@@ -253,6 +272,7 @@ interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
   AppExpensesRoute: typeof AppExpensesRoute
   AppIncomeRoute: typeof AppIncomeRoute
+  AppProfileRoute: typeof AppProfileRoute
   AppReportsRoute: typeof AppReportsRoute
   AppSipRoute: typeof AppSipRoute
   AppStocksRoute: typeof AppStocksRoute
@@ -264,6 +284,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
   AppExpensesRoute: AppExpensesRoute,
   AppIncomeRoute: AppIncomeRoute,
+  AppProfileRoute: AppProfileRoute,
   AppReportsRoute: AppReportsRoute,
   AppSipRoute: AppSipRoute,
   AppStocksRoute: AppStocksRoute,
