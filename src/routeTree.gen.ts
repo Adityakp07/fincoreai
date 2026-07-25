@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppSipRouteImport } from './routes/app.sip'
 import { Route as AppIncomeRouteImport } from './routes/app.income'
 import { Route as AppExpensesRouteImport } from './routes/app.expenses'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
@@ -31,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppSipRoute = AppSipRouteImport.update({
+  id: '/sip',
+  path: '/sip',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppIncomeRoute = AppIncomeRouteImport.update({
   id: '/income',
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
+  '/app/sip': typeof AppSipRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
+  '/app/sip': typeof AppSipRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
+  '/app/sip': typeof AppSipRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
+    | '/app/sip'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
+    | '/app/sip'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
+    | '/app/sip'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -139,6 +151,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/app/sip': {
+      id: '/app/sip'
+      path: '/sip'
+      fullPath: '/app/sip'
+      preLoaderRoute: typeof AppSipRouteImport
+      parentRoute: typeof AppRoute
     }
     '/app/income': {
       id: '/app/income'
@@ -176,6 +195,7 @@ interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
   AppExpensesRoute: typeof AppExpensesRoute
   AppIncomeRoute: typeof AppIncomeRoute
+  AppSipRoute: typeof AppSipRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -183,6 +203,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
   AppExpensesRoute: AppExpensesRoute,
   AppIncomeRoute: AppIncomeRoute,
+  AppSipRoute: AppSipRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
