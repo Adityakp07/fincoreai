@@ -17,6 +17,7 @@ import { Route as AppSipRouteImport } from './routes/app.sip'
 import { Route as AppIncomeRouteImport } from './routes/app.income'
 import { Route as AppExpensesRouteImport } from './routes/app.expenses'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppChatbotRouteImport } from './routes/app.chatbot'
 import { Route as AppBudgetRouteImport } from './routes/app.budget'
 
 const AuthRoute = AuthRouteImport.update({
@@ -59,6 +60,11 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppChatbotRoute = AppChatbotRouteImport.update({
+  id: '/chatbot',
+  path: '/chatbot',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppBudgetRoute = AppBudgetRouteImport.update({
   id: '/budget',
   path: '/budget',
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/app/budget': typeof AppBudgetRoute
+  '/app/chatbot': typeof AppChatbotRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/app/budget': typeof AppBudgetRoute
+  '/app/chatbot': typeof AppChatbotRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/app/budget': typeof AppBudgetRoute
+  '/app/chatbot': typeof AppChatbotRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/expenses': typeof AppExpensesRoute
   '/app/income': typeof AppIncomeRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/budget'
+    | '/app/chatbot'
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/budget'
+    | '/app/chatbot'
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/budget'
+    | '/app/chatbot'
     | '/app/dashboard'
     | '/app/expenses'
     | '/app/income'
@@ -199,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/chatbot': {
+      id: '/app/chatbot'
+      path: '/chatbot'
+      fullPath: '/app/chatbot'
+      preLoaderRoute: typeof AppChatbotRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/budget': {
       id: '/app/budget'
       path: '/budget'
@@ -211,6 +230,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppBudgetRoute: typeof AppBudgetRoute
+  AppChatbotRoute: typeof AppChatbotRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppExpensesRoute: typeof AppExpensesRoute
   AppIncomeRoute: typeof AppIncomeRoute
@@ -220,6 +240,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppBudgetRoute: AppBudgetRoute,
+  AppChatbotRoute: AppChatbotRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppExpensesRoute: AppExpensesRoute,
   AppIncomeRoute: AppIncomeRoute,
