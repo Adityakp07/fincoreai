@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export const Route = createFileRoute("/app/stocks")({
   head: () => ({
     meta: [
-      { title: "Stock Suggestions — FinAI" },
+      { title: "Stock Suggestions — Fincore AI" },
       { name: "description", content: "AI-curated stock and fund ideas grouped by risk category." },
     ],
   }),

@@ -12,7 +12,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/app/income")({
   head: () => ({
     meta: [
-      { title: "Income — FinAI" },
+      { title: "Income — Fincore AI" },
       { name: "description", content: "Add, edit, and track your income sources." },
     ],
   }),

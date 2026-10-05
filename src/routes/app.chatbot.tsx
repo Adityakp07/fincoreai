@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/app/chatbot")({
   head: () => ({
     meta: [
-      { title: "AI Chatbot — FinAI" },
+      { title: "AI Chatbot — Fincore AI" },
       { name: "description", content: "Ask a finance assistant about saving, budgeting, SIPs, and investing." },
     ],
   }),
@@ -24,7 +24,7 @@ function ChatbotPage() {
   const budget = useStore((s) => s.budget);
   const totals = useMonthTotals();
   const [messages, setMessages] = useState<Msg[]>([
-    { id: "w", role: "assistant", text: "Hi! I'm your FinAI assistant. Ask me about saving, SIPs, budgeting, or investing." },
+    { id: "w", role: "assistant", text: "Hi! I'm your Fincore AI assistant. Ask me about saving, SIPs, budgeting, or investing." },
   ]);
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -75,7 +75,7 @@ function ChatbotPage() {
               >
                 {m.role === "assistant" && (
                   <div className="mb-1 flex items-center gap-1.5 text-[11px] text-primary">
-                    <Sparkles className="h-3 w-3" /> FinAI
+                    <Sparkles className="h-3 w-3" /> Fincore AI
                   </div>
                 )}
                 <p className="whitespace-pre-wrap leading-relaxed">{m.text}</p>

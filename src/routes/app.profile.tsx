@@ -13,7 +13,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/app/profile")({
   head: () => ({
     meta: [
-      { title: "Profile — FinAI" },
+      { title: "Profile — Fincore AI" },
       { name: "description", content: "Update your profile, income, risk appetite, and financial goals." },
     ],
   }),

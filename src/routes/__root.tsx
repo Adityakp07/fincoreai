@@ -78,10 +78,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FinAI — AI Personal Finance & Investment" },
+      { title: "Fincore AI — AI Personal Finance & Investment" },
       { name: "description", content: "Track spending, plan budgets, and get AI-powered SIP & stock recommendations tailored to your risk profile." },
-      { name: "author", content: "FinAI" },
-      { property: "og:title", content: "FinAI — AI Personal Finance & Investment" },
+      { name: "author", content: "Fincore AI" },
+      { property: "og:title", content: "Fincore AI — AI Personal Finance & Investment" },
       { property: "og:description", content: "Track spending, plan budgets, and get AI-powered SIP & stock recommendations tailored to your risk profile." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

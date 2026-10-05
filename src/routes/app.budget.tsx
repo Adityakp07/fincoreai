@@ -12,7 +12,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/app/budget")({
   head: () => ({
     meta: [
-      { title: "Budget Planner — FinAI" },
+      { title: "Budget Planner — Fincore AI" },
       { name: "description", content: "Set monthly budgets and monitor utilization by category." },
     ],
   }),

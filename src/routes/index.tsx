@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FinAI — Smart Finance for Everyone" },
+      { title: "Fincore AI — Smart Finance for Everyone" },
       { name: "description", content: "Track spending, plan budgets, and get AI-powered SIP & stock recommendations tailored to your risk profile." },
     ],
   }),
@@ -39,7 +39,7 @@ function Splash() {
         <div className="grid h-20 w-20 place-items-center rounded-3xl bg-white/15 backdrop-blur-md ring-1 ring-white/25">
           <Sparkles className="h-10 w-10" />
         </div>
-        <h1 className="mt-6 text-4xl font-bold tracking-tight">FinAI</h1>
+        <h1 className="mt-6 text-4xl font-bold tracking-tight">Fincore AI</h1>
         <p className="mt-2 max-w-xs text-sm text-primary-foreground/85">
           AI-powered personal finance & investment recommendations
         </p>

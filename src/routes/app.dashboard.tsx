@@ -21,7 +21,7 @@ import {
 export const Route = createFileRoute("/app/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — FinAI" },
+      { title: "Dashboard — Fincore AI" },
       { name: "description", content: "Your income, expenses, savings, financial health, and AI insights at a glance." },
     ],
   }),
