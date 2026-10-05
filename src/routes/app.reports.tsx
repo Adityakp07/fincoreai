@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/app/reports")({
   head: () => ({
     meta: [
-      { title: "Reports — FinAI" },
+      { title: "Reports — Fincore AI" },
       { name: "description", content: "Generate and export monthly financial reports as PDF." },
     ],
   }),

@@ -213,6 +213,6 @@ export function answerChat(q: string, ctx: {
       : "Set a monthly budget in the Budget Planner. A 50/30/20 split (needs/wants/savings) is a solid starting point.";
   if (/stock|invest|mutual fund/.test(s))
     return "Match investments to risk: Low → index funds & large caps; Medium → balanced/hybrid; High → growth-oriented mid/small caps. Diversify and stay long-term. This is educational, not financial advice.";
-  if (/hello|hi|hey/.test(s)) return "Hi! I'm your FinAI assistant. Ask me about saving, budgeting, SIPs, or investing.";
+  if (/hello|hi|hey/.test(s)) return "Hi! I'm your Fincore AI assistant. Ask me about saving, budgeting, SIPs, or investing.";
   return "I can help with saving, budgeting, SIPs, emergency funds, and general investing questions. Try: 'How much should I save every month?' or 'What is SIP?'";
 }

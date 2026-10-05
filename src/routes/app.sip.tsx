@@ -14,7 +14,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/app/sip")({
   head: () => ({
     meta: [
-      { title: "SIP Recommendation — FinAI" },
+      { title: "SIP Recommendation — Fincore AI" },
       { name: "description", content: "Get a personalized SIP amount, allocation, and projected corpus based on your risk profile." },
     ],
   }),

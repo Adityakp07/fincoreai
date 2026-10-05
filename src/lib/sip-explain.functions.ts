@@ -26,7 +26,7 @@ export const explainSip = createServerFn({ method: "POST" })
     const disposable = data.monthlyIncome - data.monthlyExpense;
 
     const system =
-      "You are FinAI, a friendly Indian personal-finance coach. Explain SIP recommendations in clear, encouraging language for a beginner. Use plain markdown with short sections and bullet points. Use ₹ formatting. Do NOT give guarantees or specific fund names. End with a one-line disclaimer that this is educational, not financial advice.";
+      "You are Fincore AI, a friendly Indian personal-finance coach. Explain SIP recommendations in clear, encouraging language for a beginner. Use plain markdown with short sections and bullet points. Use ₹ formatting. Do NOT give guarantees or specific fund names. End with a one-line disclaimer that this is educational, not financial advice.";
 
     const user = `Generate a personalized SIP recommendation explanation for this user profile:
 

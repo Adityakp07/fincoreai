@@ -13,8 +13,8 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — FinAI" },
-      { name: "description", content: "Log in or create a FinAI account to track finances and get AI recommendations." },
+      { title: "Sign in — Fincore AI" },
+      { name: "description", content: "Log in or create a Fincore AI account to track finances and get AI recommendations." },
     ],
   }),
   component: AuthPage,
@@ -52,7 +52,7 @@ function AuthPage() {
           <span className="grid h-9 w-9 place-items-center rounded-xl" style={{ backgroundImage: "var(--gradient-primary)" }}>
             <Sparkles className="h-4 w-4 text-primary-foreground" />
           </span>
-          <span className="text-lg font-semibold tracking-tight">FinAI</span>
+          <span className="text-lg font-semibold tracking-tight">Fincore AI</span>
         </div>
         <h1 className="mt-8 text-2xl font-bold tracking-tight">Welcome back</h1>
         <p className="mt-1 text-sm text-muted-foreground">Sign in or create an account to continue.</p>
@@ -139,7 +139,7 @@ function RegisterForm() {
           return;
         }
         actions.register(result.data);
-        toast.success("Account created — welcome to FinAI!");
+        toast.success("Account created — welcome to Fincore AI!");
       }}
     >
       <Field label="Full name">
